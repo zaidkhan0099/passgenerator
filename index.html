@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Password Generator</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #1c1c1c);
+    background-size:400% 400%;
+    animation:bgMove 10s ease infinite;
+}
+
+/* Animated Background */
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Glass Card */
+.container{
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(20px);
+    padding:35px;
+    border-radius:20px;
+    width:330px;
+    text-align:center;
+    color:#fff;
+    box-shadow:0 15px 50px rgba(0,0,0,0.6);
+    animation:fadeIn 1s ease;
+    position:relative;
+}
+
+/* Neon Border Glow */
+.container::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:20px;
+    padding:2px;
+    background:linear-gradient(45deg,#00c6ff,#0072ff,#00ffcc);
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+/* Fade animation */
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+h1{
+    margin-bottom:20px;
+    letter-spacing:1px;
+}
+
+/* Password Box */
+.password-box{
+    background:#0a0a0a;
+    padding:18px;
+    border-radius:12px;
+    margin-bottom:15px;
+    word-break:break-all;
+    font-size:15px;
+    border:1px solid rgba(255,255,255,0.1);
+    transition:0.3s;
+}
+
+/* Glow on hover */
+.password-box:hover{
+    box-shadow:0 0 10px #00c6ff;
+}
+
+/* Button */
+button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(45deg,#00c6ff,#0072ff);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    position:relative;
+    overflow:hidden;
+    transition:0.3s;
+}
+
+/* Shine effect */
+button::after{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background:linear-gradient(120deg,transparent,rgba(255,255,255,0.5),transparent);
+    transition:0.5s;
+}
+
+button:hover::after{
+    left:100%;
+}
+
+button:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 20px #00c6ff;
+}
+
+/* Controls */
+.controls{
+    margin-top:15px;
+    text-align:left;
+    font-size:14px;
+}
+
+/* Slider */
+input[type="range"]{
+    width:100%;
+    margin:5px 0;
+    accent-color:#00c6ff;
+}
+
+/* Checkbox style */
+input[type="checkbox"]{
+    accent-color:#00c6ff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Password Generator</h1>
+
+    <div class="password-box" id="showPass">
+        Your password will appear here
+    </div>
+
+    <button onclick="generatePassword()">Generate Password</button>
+
+    <div class="controls">
+        <!-- <p>Length: <span id="lengthValue">08</span></p>
+        <input type="range" min="6" max="20" value="10" id="lengthSlider"> -->
+
+        <label><input type="checkbox" id="numbers" checked> Include Numbers</label><br>
+        <label><input type="checkbox" id="symbols" checked> Include Symbols</label>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
